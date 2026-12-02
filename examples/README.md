@@ -1,8 +1,9 @@
 # Examples
 
-End-to-end notebooks on real datasets. Each one explains a single uncertainty technique, and runs
-on Google Colab in a few minutes: click a badge, then *Runtime → Run all*. They are also rendered
-in the [documentation](https://anas-rz.github.io/keras-proba/examples/).
+End-to-end notebooks on real datasets, free to run, with nothing to install. Each one explains a
+single uncertainty technique and runs on Google Colab in a few minutes: click a badge, then
+*Runtime → Run all*. Pick the task closest to yours, then reuse the code with your own model. They are
+also rendered in the [documentation](https://anas-rz.github.io/keras-proba/examples/).
 
 `training/` notebooks make the model itself uncertainty-aware; `postprocessing/` notebooks add
 calibrated uncertainty to an already trained model, without retraining it.

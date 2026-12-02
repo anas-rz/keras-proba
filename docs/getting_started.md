@@ -1,5 +1,13 @@
 # Getting Started
 
+In about 10 minutes, you will take an ordinary Keras classifier and give it:
+
+- a **calibration score**, so you can see how overconfident it is,
+- **calibrated probabilities**, without retraining it, and
+- **prediction sets** that contain the true class 90% of the time, with a proof behind the 90%.
+
+None of these steps changes how you build or train models.
+
 ## Choosing your backend
 
 `keras_proba` runs on every Keras 3 backend. Set `KERAS_BACKEND` before importing Keras:
@@ -83,9 +91,8 @@ sets = conformal.predict_set(keras.ops.softmax(calibrated.predict(x_test, verbos
 print(float(postprocessing.set_coverage(y_test, sets)), float(postprocessing.average_set_size(sets)))
 ```
 
-Calibration and conformal prediction work on any trained classifier. To also make the model
-itself uncertainty-aware, use an [SNGP head](guides/sngp.md) or
-[Bayesian layers](guides/bayesian.md).
+That's the whole loop: **measure → calibrate → guarantee**. Calibration and conformal prediction
+work on any trained classifier, including models you already have in production.
 
 ## Saving and loading
 
@@ -98,3 +105,15 @@ restored = keras.models.load_model("calibrated.keras")
 
 Fitted conformal predictors are plain Python objects; save them with their JSON-compatible
 `get_config()` and restore them with `from_config`.
+
+## Which tool do I need?
+
+| Your situation | Start with |
+|---|---|
+| "My model is already trained, and I can't retrain it." | [Calibration](guides/calibration.md), then [conformal prediction](guides/conformal.md) |
+| "I need error bars on a regression or forecast." | [`GaussianHead`](guides/regression.md#gaussian-head), plus [conformal intervals](guides/conformal.md#regression) for a coverage guarantee |
+| "The target can take several distinct values for the same input." | A [mixture density network](guides/regression.md#mixture-density-network) |
+| "My model must flag inputs unlike its training data." | [SNGP](guides/sngp.md) |
+| "I want to separate model uncertainty from noise in the data." | [Bayesian layers](guides/bayesian.md) |
+
+Each guide has a [runnable notebook on real data](examples/index.md) that opens in Google Colab.
