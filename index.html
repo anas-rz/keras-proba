@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -448,10 +448,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#whats-inside" class="md-nav__link">
+  <a href="#why-keras-proba" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What's inside
+        Why keras-proba
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-small-and-go-further" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start small and go further
       
     </span>
   </a>
@@ -470,10 +481,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-first-example" class="md-nav__link">
+  <a href="#a-first-example-a-classifier-that-knows-when-its-out-of-its-depth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A first example
+        A first example: a classifier that knows when it's out of its depth
       
     </span>
   </a>
@@ -481,10 +492,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verified-against-the-references" class="md-nav__link">
+  <a href="#built-on-research-tested-against-the-references" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verified against the references
+        Built on research, tested against the references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-existing-workflow-keeps-working" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your existing workflow keeps working
       
     </span>
   </a>
@@ -1205,10 +1227,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#whats-inside" class="md-nav__link">
+  <a href="#why-keras-proba" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What's inside
+        Why keras-proba
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-small-and-go-further" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start small and go further
       
     </span>
   </a>
@@ -1227,10 +1260,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-first-example" class="md-nav__link">
+  <a href="#a-first-example-a-classifier-that-knows-when-its-out-of-its-depth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A first example
+        A first example: a classifier that knows when it's out of its depth
       
     </span>
   </a>
@@ -1238,10 +1271,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verified-against-the-references" class="md-nav__link">
+  <a href="#built-on-research-tested-against-the-references" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verified against the references
+        Built on research, tested against the references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-existing-workflow-keeps-working" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your existing workflow keeps working
       
     </span>
   </a>
@@ -1269,107 +1313,166 @@
 
 
 <h1 id="keras-probability">Keras Probability<a class="headerlink" href="#keras-probability" title="Permanent link">&para;</a></h1>
-<p>Uncertainty awareness for deep learning in <strong>Keras 3</strong>.</p>
+<p><strong>Know when your Keras model is guessing.</strong></p>
 <p><a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10+-blue.svg" /></a>
 <a href="https://keras.io/"><img alt="Keras 3" src="https://img.shields.io/badge/keras-3.0+-red.svg" /></a>
 <a href="https://keras.io/"><img alt="Multi-Backend" src="https://img.shields.io/badge/backends-PyTorch%20%7C%20JAX%20%7C%20TensorFlow-brightgreen" /></a>
 <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a></p>
-<p><code>keras_proba</code> gives Keras models calibrated, distance-aware uncertainty estimates. Every
-layer, loss and metric runs on the <strong>TensorFlow</strong>, <strong>JAX</strong> and <strong>PyTorch</strong> backends, plugs into
-<code>model.compile</code> / <code>model.fit</code>, and saves with <code>model.save</code>.</p>
-<p>The distance-aware and Bayesian layers are ports of
-<a href="https://github.com/tensorflow/models">TensorFlow Model Garden</a> and
-<a href="https://github.com/tensorflow/probability">TensorFlow Probability</a>, tested for numerical
-parity with them.</p>
+<p>A standard neural network answers every input with the same confidence, including inputs it has
+never seen anything like. <code>keras_proba</code> lets your Keras 3 models say <strong>"I'm not sure"</strong>. You get
+calibrated probabilities, error bars, and prediction sets with a provable coverage guarantee, on
+<strong>TensorFlow</strong>, <strong>JAX</strong> and <strong>PyTorch</strong>, without leaving <code>model.fit</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">conformal</span> <span class="o">=</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">postprocessing</span><span class="o">.</span><span class="n">SplitConformalRegressor</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">conformal</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">y_cal</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">x_cal</span><span class="p">))</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">conformal</span><span class="o">.</span><span class="n">predict_interval</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">x_test</span><span class="p">))</span>  <span class="c1"># Contains the truth ≥ 90% of the time.</span>
+</code></pre></div>
+<p>These three lines go after any trained regressor. You don't retrain, change the architecture or
+switch frameworks.</p>
 <hr />
-<h2 id="whats-inside">What's inside<a class="headerlink" href="#whats-inside" title="Permanent link">&para;</a></h2>
+<h2 id="why-keras-proba">Why keras-proba<a class="headerlink" href="#why-keras-proba" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Need</th>
+<th>You want</th>
+<th>keras-proba gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A model that flags what it doesn't know</strong></td>
+<td>Out-of-distribution inputs get near-uniform predictions instead of confident wrong answers (<a href="guides/sngp/">SNGP</a>, <a href="guides/bayesian/">Bayesian layers</a>).</td>
+</tr>
+<tr>
+<td><strong>Confidence that matches reality</strong></td>
+<td>When the model says 80%, it is right about 80% of the time (<a href="guides/calibration/">calibration</a>).</td>
+</tr>
+<tr>
+<td><strong>Results fast</strong></td>
+<td>Post-processing works on models you have <strong>already trained</strong>. Fitting it takes seconds on a held-out set.</td>
+</tr>
+<tr>
+<td><strong>Almost no extra work</strong></td>
+<td>Drop-in Keras layers, losses, metrics and callbacks. You keep using <code>compile</code>, <code>fit</code> and <code>save</code>, on any backend.</td>
+</tr>
+<tr>
+<td><strong>Confidence it's correct</strong></td>
+<td>Ported from Google's <a href="https://github.com/tensorflow/models">TensorFlow Model Garden</a> and <a href="https://github.com/tensorflow/probability">TensorFlow Probability</a>, and checked for <a href="testing/">numerical parity</a> against them on all three backends.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">The guarantee</p>
+<p>Most ML promises are empirical. <a href="guides/conformal/">Conformal prediction</a> comes with a
+guarantee you can prove: if your calibration and test data come from the same distribution,
+the intervals or sets contain the true label with probability at least <span class="arithmatex">\(1 - \alpha\)</span>,
+<strong>for any model</strong>. keras-proba uses the exact order statistic, so coverage is neither under-
+nor over-stated, and the test suite checks it on real fits.</p>
+</div>
+<hr />
+<h2 id="start-small-and-go-further">Start small and go further<a class="headerlink" href="#start-small-and-go-further" title="Permanent link">&para;</a></h2>
+<p>Start with step 1. It takes minutes and leaves your model untouched. Go further when you need to.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What you add</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A classifier that knows when inputs are far from the training data</td>
-<td>SNGP: <a href="api/layers/#keras_proba.layers.SpectralNormalization"><code>SpectralNormalization</code></a> + <a href="api/layers/#keras_proba.layers.RandomFeatureGaussianProcess"><code>RandomFeatureGaussianProcess</code></a>, or the all-in-one <a href="api/layers/#keras_proba.layers.GaussianProcessClassificationHead"><code>GaussianProcessClassificationHead</code></a></td>
-</tr>
-<tr>
-<td>Uncertainty over the weights</td>
-<td>Bayesian layers: <code>DenseFlipout</code>, <code>DenseReparameterization</code>, <code>Conv{1,2,3}DFlipout</code>, ...</td>
-</tr>
-<tr>
-<td>Regression with a predicted noise level</td>
-<td><a href="api/layers/#keras_proba.layers.GaussianHead"><code>GaussianHead</code></a> with <a href="api/losses/#keras_proba.losses.GaussianNLL"><code>GaussianNLL</code></a></td>
-</tr>
-<tr>
-<td>Multi-modal or skewed regression targets</td>
-<td><a href="api/layers/#keras_proba.layers.MixtureGaussianHead"><code>MixtureGaussianHead</code></a> with <a href="api/losses/#keras_proba.losses.MixtureGaussianNLL"><code>MixtureGaussianNLL</code></a></td>
-</tr>
-<tr>
-<td>Measuring calibration</td>
+<td><strong>1. Measure</strong></td>
+<td>Minutes</td>
+<td>See how over- or under-confident your model is</td>
 <td><a href="api/metrics/#keras_proba.metrics.ExpectedCalibrationError"><code>ExpectedCalibrationError</code></a>, <a href="api/metrics/#keras_proba.metrics.BrierScore"><code>BrierScore</code></a></td>
 </tr>
 <tr>
-<td>Fixing an overconfident trained classifier</td>
-<td><a href="api/postprocessing/#keras_proba.postprocessing.TemperatureScaling"><code>TemperatureScaling</code></a></td>
+<td><strong>2. Fix, post hoc</strong></td>
+<td>Minutes, no retraining</td>
+<td>Calibrated probabilities; intervals or sets with guaranteed coverage</td>
+<td><a href="api/postprocessing/#keras_proba.postprocessing.TemperatureScaling"><code>TemperatureScaling</code></a>, <a href="api/postprocessing/#keras_proba.postprocessing.SplitConformalRegressor"><code>SplitConformalRegressor</code></a>, <a href="api/postprocessing/#keras_proba.postprocessing.SplitConformalClassifier"><code>SplitConformalClassifier</code></a></td>
 </tr>
 <tr>
-<td>Intervals or sets with a coverage guarantee</td>
-<td><a href="api/postprocessing/#keras_proba.postprocessing.SplitConformalRegressor"><code>SplitConformalRegressor</code></a>, <a href="api/postprocessing/#keras_proba.postprocessing.SplitConformalClassifier"><code>SplitConformalClassifier</code></a></td>
+<td><strong>3. Predict a distribution</strong></td>
+<td>Swap the output layer</td>
+<td>A noise level per input; multi-modal targets</td>
+<td><a href="api/layers/#keras_proba.layers.GaussianHead"><code>GaussianHead</code></a> + <a href="api/losses/#keras_proba.losses.GaussianNLL"><code>GaussianNLL</code></a>, <a href="api/layers/#keras_proba.layers.MixtureGaussianHead"><code>MixtureGaussianHead</code></a> + <a href="api/losses/#keras_proba.losses.MixtureGaussianNLL"><code>MixtureGaussianNLL</code></a></td>
+</tr>
+<tr>
+<td><strong>4. Uncertainty-aware model</strong></td>
+<td>Swap or wrap a few layers</td>
+<td>Uncertainty that grows away from the training data</td>
+<td>SNGP: <a href="api/layers/#keras_proba.layers.SpectralNormalization"><code>SpectralNormalization</code></a> + <a href="api/layers/#keras_proba.layers.RandomFeatureGaussianProcess"><code>RandomFeatureGaussianProcess</code></a>, or <a href="api/layers/#keras_proba.layers.GaussianProcessClassificationHead"><code>GaussianProcessClassificationHead</code></a>; Bayesian: <code>DenseFlipout</code>, <code>Conv{1,2,3}DFlipout</code>, ...</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>keras-proba
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"keras-proba[jax]"</span><span class="w">   </span><span class="c1"># Or [torch], [tensorflow].</span>
 </code></pre></div>
-<p>Keras 3 needs one backend; install it with an extra, e.g. <code>pip install "keras-proba[jax]"</code> (<code>[torch]</code>, <code>[jax]</code> or <code>[tensorflow]</code>).</p>
+<p>Keras 3 needs one backend. The extra installs it, or use plain <code>pip install keras-proba</code> if you
+already have one.</p>
 <hr />
-<h2 id="a-first-example">A first example<a class="headerlink" href="#a-first-example" title="Permanent link">&para;</a></h2>
-<p>A classifier whose predictions become uncertain away from the training data:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">keras</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">keras_proba</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"int32"</span><span class="p">)</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">inputs</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">((</span><span class="mi">2</span><span class="p">,))</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">hidden</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">trainable</span><span class="o">=</span><span class="kc">False</span><span class="p">)(</span><span class="n">inputs</span><span class="p">)</span>  <span class="c1"># A frozen random projection.</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">hidden</span> <span class="o">=</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SpectralNormalization</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">))(</span><span class="n">hidden</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">logits</span> <span class="o">=</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">GaussianProcessClassificationHead</span><span class="p">(</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">inner_dim</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">num_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">temperature</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">8</span><span class="p">,</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">normalize_input</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="n">scale_random_features</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">custom_random_features_initializer</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomNormal</span><span class="p">(</span><span class="n">stddev</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">)(</span><span class="n">hidden</span><span class="p">)</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">logits</span><span class="p">)</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="n">loss</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">SparseCategoricalCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">ExpectedCalibrationError</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">)],</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="p">)</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">keras_proba</span><span class="o">.</span><span class="n">callbacks</span><span class="o">.</span><span class="n">ResetCovarianceCallback</span><span class="p">()])</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="n">probs</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">8.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.0</span><span class="p">]],</span> <span class="s2">"float32"</span><span class="p">),</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="c1"># Confident near the data, close to uniform far from it.</span>
+<h2 id="a-first-example-a-classifier-that-knows-when-its-out-of-its-depth">A first example: a classifier that knows when it's out of its depth<a class="headerlink" href="#a-first-example-a-classifier-that-knows-when-its-out-of-its-depth" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">keras</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">keras_proba</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"int32"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">inputs</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">((</span><span class="mi">2</span><span class="p">,))</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">hidden</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">trainable</span><span class="o">=</span><span class="kc">False</span><span class="p">)(</span><span class="n">inputs</span><span class="p">)</span>  <span class="c1"># A frozen random projection.</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">hidden</span> <span class="o">=</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SpectralNormalization</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">))(</span><span class="n">hidden</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">logits</span> <span class="o">=</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">GaussianProcessClassificationHead</span><span class="p">(</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">inner_dim</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">num_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">temperature</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">8</span><span class="p">,</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">normalize_input</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">scale_random_features</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">custom_random_features_initializer</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">RandomNormal</span><span class="p">(</span><span class="n">stddev</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">)(</span><span class="n">hidden</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">logits</span><span class="p">)</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">loss</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">SparseCategoricalCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="n">keras_proba</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">ExpectedCalibrationError</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">)],</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">keras_proba</span><span class="o">.</span><span class="n">callbacks</span><span class="o">.</span><span class="n">ResetCovarianceCallback</span><span class="p">()])</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="n">probs</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">8.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.0</span><span class="p">]],</span> <span class="s2">"float32"</span><span class="p">),</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="c1"># Confident near the data, close to uniform far from it.</span>
 </code></pre></div>
-<p>Continue with <a href="getting_started/">Getting Started</a>, jump to a <a href="guides/sngp/">guide</a>, or run an
-<a href="examples/">example notebook</a> on Google Colab.</p>
+<p><strong>Next:</strong> go through <a href="getting_started/">Getting Started</a> (about 10 minutes), read the
+<a href="guides/sngp/">guide</a> for your problem, or open an <a href="examples/">example notebook</a> in
+Google Colab.</p>
 <hr />
-<h2 id="verified-against-the-references">Verified against the references<a class="headerlink" href="#verified-against-the-references" title="Permanent link">&para;</a></h2>
-<p>Each component is tested on all three backends for:</p>
+<h2 id="built-on-research-tested-against-the-references">Built on research, tested against the references<a class="headerlink" href="#built-on-research-tested-against-the-references" title="Permanent link">&para;</a></h2>
+<p>Every method comes from peer-reviewed work, cited in its guide: SNGP (Liu et al., NeurIPS 2020),
+Flipout (Wen et al., ICLR 2018), temperature scaling (Guo et al., ICML 2017), adaptive prediction
+sets (Romano et al., NeurIPS 2020) and others. More than 200 tests run on <strong>each</strong> backend:</p>
 <ul>
-<li><strong>Parity</strong> with the original implementation (Model Garden, TensorFlow Probability, PyTorch, SciPy), feeding both the same weights and random draws.</li>
-<li><strong>Training</strong>: the method does its job on real fits, e.g. out-of-distribution uncertainty, improved calibration, or the theoretical conformal coverage.</li>
+<li><strong>Parity</strong> with the original implementation (Model Garden, TensorFlow Probability, PyTorch, SciPy), with both fed the same weights and random draws.</li>
+<li><strong>Training</strong>: on real fits, each method does what it promises: uncertainty out of distribution, better calibration, and the theoretical conformal coverage.</li>
 <li><strong>Serialization</strong>: <code>model.save</code> / <code>keras.models.load_model</code> round trips.</li>
 </ul>
-<p>See <a href="testing/">Testing</a> for details, including the bugs in the references that these tests surfaced.</p>
+<p>The parity tests also found problems in the references themselves. For example, TFP's Brier
+decomposition can be off by up to 0.39, and its local reparameterization gives NaN gradients on
+all-zero inputs. keras-proba fixes each of these and has a test for each fix: see
+<a href="testing/#differences-from-the-references">Testing</a>.</p>
+<hr />
+<h2 id="your-existing-workflow-keeps-working">Your existing workflow keeps working<a class="headerlink" href="#your-existing-workflow-keeps-working" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Your choice of backend</strong>: the same code runs on TensorFlow, JAX and PyTorch.</li>
+<li><strong>Your models save as usual</strong>: every layer, loss and metric is registered with Keras for <code>model.save</code>.</li>
+<li><strong>Your trained models stay as they are</strong>: post-processing wraps them and never modifies them.</li>
+<li><strong>MIT license</strong>: free to use in commercial and research work.</li>
+</ul>
+<p>If keras-proba helped you, please <a href="https://github.com/anas-rz/keras-proba">star it on GitHub</a>.
+Stars help other Keras users find it. <a href="https://github.com/anas-rz/keras-proba/issues">Issues and pull requests</a>
+are welcome.</p>
 
 
 
@@ -1430,7 +1533,7 @@ parity with them.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

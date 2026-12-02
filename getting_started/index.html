@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -514,6 +514,17 @@
     <span class="md-ellipsis">
       
         Saving and loading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-tool-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which tool do I need?
       
     </span>
   </a>
@@ -1250,6 +1261,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#which-tool-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which tool do I need?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1271,6 +1293,13 @@
 
 
 <h1 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h1>
+<p>In about 10 minutes, you will take an ordinary Keras classifier and give it:</p>
+<ul>
+<li>a <strong>calibration score</strong>, so you can see how overconfident it is,</li>
+<li><strong>calibrated probabilities</strong>, without retraining it, and</li>
+<li><strong>prediction sets</strong> that contain the true class 90% of the time, with a proof behind the 90%.</li>
+</ul>
+<p>None of these steps changes how you build or train models.</p>
 <h2 id="choosing-your-backend">Choosing your backend<a class="headerlink" href="#choosing-your-backend" title="Permanent link">&para;</a></h2>
 <p><code>keras_proba</code> runs on every Keras 3 backend. Set <code>KERAS_BACKEND</code> before importing Keras:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">PyTorch</label><label for="__tabbed_1_2">JAX</label><label for="__tabbed_1_3">TensorFlow</label></div>
@@ -1374,9 +1403,8 @@ every backend; see the <a href="../guides/sngp/#spectral-normalization">SNGP gui
 <a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="n">sets</span> <span class="o">=</span> <span class="n">conformal</span><span class="o">.</span><span class="n">predict_set</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">calibrated</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
 <a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">postprocessing</span><span class="o">.</span><span class="n">set_coverage</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">sets</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">postprocessing</span><span class="o">.</span><span class="n">average_set_size</span><span class="p">(</span><span class="n">sets</span><span class="p">)))</span>
 </code></pre></div>
-<p>Calibration and conformal prediction work on any trained classifier. To also make the model
-itself uncertainty-aware, use an <a href="../guides/sngp/">SNGP head</a> or
-<a href="../guides/bayesian/">Bayesian layers</a>.</p>
+<p>That's the whole loop: <strong>measure → calibrate → guarantee</strong>. Calibration and conformal prediction
+work on any trained classifier, including models you already have in production.</p>
 <h2 id="saving-and-loading">Saving and loading<a class="headerlink" href="#saving-and-loading" title="Permanent link">&para;</a></h2>
 <p>Every layer, loss and metric is registered with Keras, so models save and load as usual:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">calibrated</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"calibrated.keras"</span><span class="p">)</span>
@@ -1384,6 +1412,38 @@ itself uncertainty-aware, use an <a href="../guides/sngp/">SNGP head</a> or
 </code></pre></div>
 <p>Fitted conformal predictors are plain Python objects; save them with their JSON-compatible
 <code>get_config()</code> and restore them with <code>from_config</code>.</p>
+<h2 id="which-tool-do-i-need">Which tool do I need?<a class="headerlink" href="#which-tool-do-i-need" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"My model is already trained, and I can't retrain it."</td>
+<td><a href="../guides/calibration/">Calibration</a>, then <a href="../guides/conformal/">conformal prediction</a></td>
+</tr>
+<tr>
+<td>"I need error bars on a regression or forecast."</td>
+<td><a href="../guides/regression/#gaussian-head"><code>GaussianHead</code></a>, plus <a href="../guides/conformal/#regression">conformal intervals</a> for a coverage guarantee</td>
+</tr>
+<tr>
+<td>"The target can take several distinct values for the same input."</td>
+<td>A <a href="../guides/regression/#mixture-density-network">mixture density network</a></td>
+</tr>
+<tr>
+<td>"My model must flag inputs unlike its training data."</td>
+<td><a href="../guides/sngp/">SNGP</a></td>
+</tr>
+<tr>
+<td>"I want to separate model uncertainty from noise in the data."</td>
+<td><a href="../guides/bayesian/">Bayesian layers</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each guide has a <a href="../examples/">runnable notebook on real data</a> that opens in Google Colab.</p>
 
 
 
@@ -1444,7 +1504,7 @@ itself uncertainty-aware, use an <a href="../guides/sngp/">SNGP head</a> or
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
