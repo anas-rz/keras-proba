@@ -1,5 +1,6 @@
 site_name: Keras Probability
 site_description: Uncertainty awareness in deep learning with multi-backend Keras 3
+site_url: https://anas-rz.github.io/keras-proba/
 site_author: Muhammad Anas Raza
 repo_url: https://github.com/anas-rz/keras-proba
 repo_name: anas-rz/keras-proba
